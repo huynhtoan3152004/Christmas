@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Christmas Tree Galaxy Interactive - Trải nghiệm Giáng sinh ma thuật với hand tracking">
+    <title>🎄 Christmas Tree Galaxy | Interactive Experience</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="snowflake-spinner">❄️</div>
+            <h1 class="loading-title">Christmas Magic</h1>
+            <p class="loading-text">Đang khởi tạo phép màu...</p>
+            <div class="loading-progress">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Screen -->
+    <div id="permission-screen" class="permission-screen hidden">
+        <div class="permission-content glass-card">
+            <div class="permission-icon">📸</div>
+            <h2>Cho phép truy cập Camera</h2>
+            <p>Để trải nghiệm ma thuật Giáng sinh với cử chỉ tay, vui lòng cho phép truy cập camera.</p>
+            <button id="grant-permission-btn" class="btn-magic">
+                <span>✨ Bắt đầu phép màu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="error-screen" class="error-screen hidden">
+        <div class="error-content glass-card">
+            <div class="error-icon">😞</div>
+            <h2>Không thể truy cập Camera</h2>
+            <p>Vui lòng cho phép quyền camera trong cài đặt trình duyệt để tiếp tục.</p>
+            <button id="retry-btn" class="btn-secondary">Thử lại</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="main-container" class="main-container hidden">
+        <!-- Three.js Canvas -->
+        <canvas id="christmas-canvas"></canvas>
+        
+        <!-- Camera Feed (hidden, for hand tracking) -->
+        <video id="camera-feed" autoplay playsinline></video>
+        
+        <!-- Hand Tracking Indicator -->
+        <div id="hand-indicator" class="hand-indicator">
+            <span class="hand-icon">✋</span>
+            <span class="hand-text">Xòe bàn tay để nhận quà</span>
+        </div>
+
+        <!-- Gift Box Hint -->
+        <div id="gift-hint" class="gift-hint hidden">
+            <span>🎁 Nhấp vào hộp quà!</span>
+        </div>
+
+        <!-- Instructions Panel -->
+        <div class="instructions-panel glass-card">
+            <h3>🎄 Hướng dẫn</h3>
+            <ul>
+                <li>👋 Xòe bàn tay để hiện hộp quà</li>
+                <li>🎁 Nhấp hộp quà để mở</li>
+                <li>🖱️ Kéo chuột để xoay cảnh</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Letter Popup Modal -->
+    <div id="letter-modal" class="letter-modal hidden">
+        <div class="letter-backdrop"></div>
+        <div class="letter-content">
+            <button id="close-letter" class="close-letter-btn">✕</button>
+            <div class="letter-paper">
+                <div class="letter-decoration top-left">❄️</div>
+                <div class="letter-decoration top-right">🎄</div>
+                <div class="letter-header">
+                    <h1>🎄 Lời Chúc Đặc Biệt 🎂</h1>
+                </div>
+                <div class="letter-body">
+                    <p class="greeting">Gửi người đặc biệt,</p>
+                    <p>Vào khoảnh khắc kỳ diệu của mùa Giáng sinh, khi những bông tuyết nhẹ nhàng rơi và ánh đèn lung linh tỏa sáng, mình muốn gửi đến bạn những lời chúc ấm áp nhất.</p>
+                    <p>Chúc bạn một mùa Giáng sinh tràn đầy niềm vui, bình an và hạnh phúc. Mong rằng những ước mơ đẹp nhất sẽ thành hiện thực, và trái tim bạn luôn tràn ngập tình yêu thương.</p>
+                    <p>Năm mới sắp đến, chúc bạn có một năm mới rực rỡ, thành công trong mọi điều bạn làm, và luôn giữ được nụ cười tươi sáng trên môi.</p>
+                    <p class="signature">
+                        Với tất cả yêu thương,<br>
+                        <span class="signature-name">❤️ Người gửi ❤️</span>
+                    </p>
+                </div>
+                <div class="letter-decoration bottom-left">🎁</div>
+                <div class="letter-decoration bottom-right">⭐</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

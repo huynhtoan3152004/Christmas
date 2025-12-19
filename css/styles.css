@@ -1,0 +1,663 @@
+/* =============================================
+   Christmas Tree Galaxy - Styles
+   ============================================= */
+
+/* CSS Variables */
+:root {
+    /* Christmas Colors */
+    --christmas-red: #c41e3a;
+    --christmas-red-dark: #8b0000;
+    --christmas-green: #228b22;
+    --christmas-green-dark: #0f5132;
+    --christmas-gold: #ffd700;
+    --christmas-silver: #c0c0c0;
+    
+    /* Futuristic Blues */
+    --neon-blue: #00d4ff;
+    --neon-purple: #bd00ff;
+    --neon-pink: #ff006e;
+    
+    /* Background */
+    --bg-dark: #0a0a1a;
+    --bg-gradient: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0a1a2a 100%);
+    
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: rgba(0, 0, 0, 0.3);
+    
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    
+    /* Fonts */
+    --font-display: 'Cinzel', serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-body: 'Poppins', sans-serif;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* =============================================
+   Loading Screen
+   ============================================= */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.snowflake-spinner {
+    font-size: 4rem;
+    animation: spin 2s linear infinite, glow 1.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px var(--neon-blue));
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 20px var(--neon-blue)); }
+    to { filter: drop-shadow(0 0 40px var(--neon-purple)); }
+}
+
+.loading-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin: 1.5rem 0 0.5rem;
+    background: linear-gradient(90deg, var(--christmas-gold), var(--neon-blue), var(--neon-purple));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 200% center; }
+}
+
+.loading-text {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.loading-progress {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.loading-bar {
+    height: 100%;
+    width: 30%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    border-radius: 2px;
+    animation: loading-progress 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-progress {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+}
+
+/* =============================================
+   Glass Card Effect
+   ============================================= */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+/* =============================================
+   Permission Screen
+   ============================================= */
+.permission-screen,
+.error-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+}
+
+.permission-content,
+.error-content {
+    padding: 3rem;
+    text-align: center;
+    max-width: 400px;
+    animation: float-up 0.6s ease-out;
+}
+
+@keyframes float-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.permission-icon,
+.error-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.permission-content h2,
+.error-content h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.permission-content p,
+.error-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn-magic {
+    background: linear-gradient(135deg, var(--christmas-red), var(--neon-purple));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.btn-magic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-magic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(189, 0, 255, 0.4);
+}
+
+.btn-magic:hover::before {
+    left: 100%;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--glass-border);
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+    background: var(--glass-bg);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* =============================================
+   Main Container
+   ============================================= */
+.main-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#christmas-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#camera-feed {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 160px;
+    height: 120px;
+    border-radius: 12px;
+    border: 2px solid var(--glass-border);
+    opacity: 0.8;
+    z-index: 100;
+    transform: scaleX(-1);
+}
+
+/* =============================================
+   Hand Indicator
+   ============================================= */
+.hand-indicator {
+    position: fixed;
+    bottom: 160px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    z-index: 100;
+    animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: var(--glass-border); }
+    50% { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+}
+
+.hand-icon {
+    font-size: 1.2rem;
+    animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-20deg); }
+}
+
+.hand-indicator.detected {
+    border-color: var(--christmas-green);
+    background: rgba(34, 139, 34, 0.2);
+}
+
+.hand-indicator.detected .hand-text {
+    color: var(--christmas-green);
+}
+
+/* =============================================
+   Gift Hint
+   ============================================= */
+.gift-hint {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 30px;
+    background: linear-gradient(135deg, rgba(196, 30, 58, 0.8), rgba(189, 0, 255, 0.8));
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: white;
+    z-index: 100;
+    animation: bounce 0.6s ease infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* =============================================
+   Instructions Panel
+   ============================================= */
+.instructions-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 1.2rem 1.5rem;
+    z-index: 100;
+    animation: slide-in-left 0.5s ease-out;
+}
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.instructions-panel h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    color: var(--christmas-gold);
+}
+
+.instructions-panel ul {
+    list-style: none;
+}
+
+.instructions-panel li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+    padding-left: 0;
+}
+
+/* =============================================
+   Letter Modal
+   ============================================= */
+.letter-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.letter-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    width: 90%;
+    animation: letter-appear 0.8s ease-out;
+}
+
+@keyframes letter-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotateX(20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+    }
+}
+
+.close-letter-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 40px;
+    height: 40px;
+    background: var(--christmas-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.5);
+}
+
+.close-letter-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    background: var(--christmas-red-dark);
+}
+
+.letter-paper {
+    position: relative;
+    background: linear-gradient(135deg, #fef9e7 0%, #fdf5e6 50%, #fff8dc 100%);
+    border-radius: 10px;
+    padding: 2.5rem;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 0 100px rgba(139, 69, 19, 0.05);
+    overflow: hidden;
+}
+
+.letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+}
+
+.letter-decoration {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+}
+
+.letter-decoration.top-left { top: 10px; left: 15px; }
+.letter-decoration.top-right { top: 10px; right: 15px; }
+.letter-decoration.bottom-left { bottom: 10px; left: 15px; }
+.letter-decoration.bottom-right { bottom: 10px; right: 15px; }
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--christmas-red);
+}
+
+.letter-header h1 {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--christmas-red);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.letter-body {
+    color: #4a4a4a;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.letter-body p {
+    margin-bottom: 1rem;
+    text-indent: 2rem;
+}
+
+.letter-body .greeting {
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--christmas-green-dark);
+    text-indent: 0;
+    margin-bottom: 1.5rem;
+}
+
+.letter-body .signature {
+    text-align: right;
+    margin-top: 2rem;
+    text-indent: 0;
+    font-style: italic;
+}
+
+.letter-body .signature-name {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--christmas-red);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* =============================================
+   Confetti
+   ============================================= */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100%) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* =============================================
+   Responsive
+   ============================================= */
+@media (max-width: 768px) {
+    .loading-title {
+        font-size: 1.8rem;
+    }
+    
+    .permission-content,
+    .error-content {
+        padding: 2rem;
+        margin: 1rem;
+    }
+    
+    #camera-feed {
+        width: 120px;
+        height: 90px;
+    }
+    
+    .hand-indicator {
+        bottom: 130px;
+        font-size: 0.75rem;
+        padding: 8px 12px;
+    }
+    
+    .instructions-panel {
+        padding: 1rem;
+    }
+    
+    .instructions-panel h3 {
+        font-size: 0.9rem;
+    }
+    
+    .instructions-panel li {
+        font-size: 0.75rem;
+    }
+    
+    .letter-paper {
+        padding: 1.5rem;
+    }
+    
+    .letter-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .letter-body {
+        font-size: 0.9rem;
+    }
+    
+    .letter-body .greeting {
+        font-size: 1.2rem;
+    }
+    
+    .letter-body .signature-name {
+        font-size: 1.4rem;
+    }
+}
